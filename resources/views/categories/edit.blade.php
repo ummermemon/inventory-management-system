@@ -1,59 +1,69 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Edit Category</title>
+@extends('layouts.app')
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-</head>
+@section('title', 'Edit Category')
 
-<body class="bg-light">
+@section('content')
 
-<div class="container mt-5">
+<div class="row justify-content-center">
 
-    <div class="card shadow-sm mx-auto" style="max-width: 500px">
+    <div class="col-md-6">
 
-        <div class="card-body">
+        <div class="mb-4">
+            <h2 class="mb-1">Edit Category</h2>
+            <p class="text-muted">Update category information</p>
+        </div>
 
-            <h3 class="mb-4">Edit Category</h3>
+        <div class="card border-0 shadow-sm">
 
-            <form action="{{ route('categories.update', $category->id) }}"
-                  method="POST">
+            <div class="card-body p-4">
 
-                @csrf
-                @method('PUT')
+                <form action="{{ route('categories.update', $category->id) }}"
+                      method="POST">
 
-                <div class="mb-3">
-                    <label class="form-label">Category Name</label>
+                    @csrf
+                    @method('PUT')
 
-                    <input type="text"
-                           name="name"
-                           class="form-control"
-                           value="{{ old('name', $category->name) }}">
+                    <div class="mb-3">
 
-                    @error('name')
-                        <div class="text-danger mt-1">
-                            {{ $message }}
-                        </div>
-                    @enderror
-                </div>
+                        <label for="name" class="form-label">
+                            Category Name
+                        </label>
 
-                <button type="submit" class="btn btn-primary">
-                    Update Category
-                </button>
+                        <input type="text"
+                               id="name"
+                               name="name"
+                               class="form-control"
+                               value="{{ old('name', $category->name) }}">
 
-                <a href="{{ route('categories.index') }}"
-                   class="btn btn-secondary">
-                    Cancel
-                </a>
+                        @error('name')
+                            <div class="text-danger small mt-1">
+                                {{ $message }}
+                            </div>
+                        @enderror
 
-            </form>
+                    </div>
+
+                    <div class="d-flex gap-2">
+
+                        <button type="submit" class="btn btn-primary">
+                            Update Category
+                        </button>
+
+                        <a href="{{ route('categories.index') }}"
+                           class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
 
         </div>
+
     </div>
 
 </div>
 
-</body>
-</html>
+@endsection

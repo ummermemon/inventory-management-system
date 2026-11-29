@@ -1,91 +1,87 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Products</title>
+@extends('layouts.app')
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-</head>
+@section('title', 'Products')
 
-<body class="bg-light">
+@section('content')
 
-<div class="container mt-5">
-
-    <div class="d-flex justify-content-between mb-4">
-        <h2>Products</h2>
-
-        <a href="{{ route('products.create') }}"
-           class="btn btn-primary">
-            + Add Product
-        </a>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-1">Products</h2>
+        <p class="text-muted mb-0">Manage your inventory products</p>
     </div>
 
-    @if(session('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
-        </div>
-    @endif
+    <a href="{{ route('products.create') }}" class="btn btn-primary">
+        + Add Product
+    </a>
+</div>
 
-    <!-- Search -->
-    <form method="GET" action="{{ route('products.index') }}"
-          class="mb-3">
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
 
-        <div class="input-group">
-            <input type="text"
-                   name="search"
-                   class="form-control"
-                   placeholder="Search products..."
-                   value="{{ request('search') }}">
+        <form action="{{ route('products.index') }}" method="GET" class="mb-3">
+            <div class="input-group">
+                <input type="text"
+                       name="search"
+                       class="form-control"
+                       placeholder="Search products..."
+                       value="{{ request('search') }}">
 
-            <button class="btn btn-dark" type="submit">
-                Search
-            </button>
+                <button type="submit" class="btn btn-dark">
+                    Search
+                </button>
 
-            <a href="{{ route('products.index') }}"
-               class="btn btn-secondary">
-                Reset
-            </a>
-        </div>
-    </form>
+                @if(request('search'))
+                    <a href="{{ route('products.index') }}"
+                       class="btn btn-outline-secondary">
+                        Clear
+                    </a>
+                @endif
+            </div>
+        </form>
 
-    <div class="card shadow-sm">
-        <div class="card-body">
-
+        <div class="table-responsive">
             <table class="table table-hover align-middle">
-
-                <thead>
+                <thead class="table-light">
                     <tr>
                         <th>ID</th>
                         <th>Product</th>
                         <th>Category</th>
                         <th>Price</th>
                         <th>Stock</th>
+                        <th>Status</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
 
                 <tbody>
-
                     @forelse($products as $product)
-
                         <tr>
                             <td>{{ $product->id }}</td>
 
-                            <td>{{ $product->name }}</td>
+                            <td class="fw-semibold">
+                                {{ $product->name }}
+                            </td>
 
-                            <td>{{ $product->category->name }}</td>
+                            <td>
+                                {{ $product->category->name }}
+                            </td>
 
-                            <td>₹{{ number_format($product->price, 2) }}</td>
+                            <td>
+                                ₹{{ number_format($product->price, 2) }}
+                            </td>
+
+                            <td>
+                                {{ $product->quantity }}
+                            </td>
 
                             <td>
                                 @if($product->quantity <= 5)
                                     <span class="badge bg-danger">
-                                        {{ $product->quantity }} (Low)
+                                        Low Stock
                                     </span>
                                 @else
                                     <span class="badge bg-success">
-                                        {{ $product->quantity }}
+                                        In Stock
                                     </span>
                                 @endif
                             </td>
@@ -103,8 +99,9 @@
                                     @csrf
                                     @method('DELETE')
 
-                                    <button class="btn btn-sm btn-danger"
-                                            onclick="return confirm('Delete this product?')">
+                                    <button type="submit"
+                                            class="btn btn-sm btn-danger"
+                                            onclick="return confirm('Are you sure you want to delete this product?')">
                                         Delete
                                     </button>
                                 </form>
@@ -112,27 +109,17 @@
                         </tr>
 
                     @empty
-
                         <tr>
-                            <td colspan="6" class="text-center py-4">
+                            <td colspan="7" class="text-center py-4 text-muted">
                                 No products found.
                             </td>
                         </tr>
-
                     @endforelse
-
                 </tbody>
             </table>
-
         </div>
+
     </div>
-
-    <a href="{{ route('categories.index') }}"
-       class="btn btn-outline-dark mt-3">
-        Manage Categories
-    </a>
-
 </div>
 
-</body>
-</html>
+@endsection
